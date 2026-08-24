@@ -1,72 +1,72 @@
 # mdtoc
 
-CLI-утилита, которая генерирует оглавление (Table of Contents) для Markdown-файлов с якорями в стиле GitHub. Полезно для README, документации и вики.
+A CLI utility that generates a Table of Contents for Markdown files with GitHub-style anchors. Handy for READMEs, documentation, and wikis.
 
-## Возможности
+## Features
 
-- Парсит заголовки `#`–`######`
-- Игнорирует заголовки внутри блоков кода
-- Якоря совместимы с GitHub (включая дубликаты: `#заголовок`, `#заголовок-1`)
-- Обновление оглавления между маркерами `<!-- TOC -->` и `<!-- /TOC -->` — можно запускать повторно
-- Без зависимостей: только стандартная библиотека Python 3.10+
+- Parses headings `#` through `######`
+- Ignores headings inside code blocks
+- Anchors are GitHub-compatible (including duplicates: `#heading`, `#heading-1`)
+- Updates the TOC between `<!-- TOC -->` and `<!-- /TOC -->` markers — safe to re-run
+- Zero dependencies: Python 3.10+ standard library only
 
-## Установка
+## Installation
 
-Скопируйте `mdtoc.py` в проект или клонируйте репозиторий:
+Copy `mdtoc.py` into your project or clone the repository:
 
 ```bash
-git clone https://github.com/you/mdtoc.git
+git clone https://github.com/bombordirocrocodildok-cmyk/mdtoc.git
 ```
 
-## Использование
+## Usage
 
-Показать оглавление в терминале:
+Print the TOC to the terminal:
 
 ```bash
 python mdtoc.py README.md
 ```
 
-Вставить или обновить оглавление прямо в файле:
+Insert or update the TOC directly in the file:
 
 ```bash
 python mdtoc.py README.md --insert
 ```
 
-Ограничить глубину заголовков:
+Limit heading depth:
 
 ```bash
 python mdtoc.py README.md -d 2
 ```
 
-## Пример
+## Example
 
-Для файла:
-
-```markdown
-# Мой проект
-
-## Установка
-
-## Использование
-
-### Аргументы
-```
-
-результат:
+For a file:
 
 ```markdown
-- [Мой проект](#мой-проект)
-  - [Установка](#установка)
-  - [Использование](#использование)
-    - [Аргументы](#аргументы)
+# My Project
+
+## Installation
+
+## Usage
+
+### Arguments
 ```
 
-## Тесты
+the result:
+
+```markdown
+- [My Project](#my-project)
+  - [Installation](#installation)
+  - [Usage](#usage)
+    - [Arguments](#arguments)
+```
+
+## Tests
 
 ```bash
 python -m unittest test_mdtoc -v
 ```
 
-## Лицензия
+## License
 
 MIT
